@@ -3,6 +3,8 @@
 @import "@flaticon/flaticon-uicons/css/regular/rounded";
 
 @theme {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --color-apple-cream: #FFFDF7;
   --color-apple-card: #F2EBE1;
@@ -23,6 +25,7 @@
 
   --color-leaf: #5F8A42;
   --color-leaf-hover: #4CAF50;
+  --color-turmeric: #D99B26;
 }
 
 .swiper-pagination-bullet {
@@ -39,6 +42,38 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--color-apple-cream);
+  color: var(--color-apple-body);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(198, 40, 40, 0.16);
+  color: var(--color-apple-heading);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-apple-red);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-apple-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(97, 70, 58, 0.35);
+  border-radius: 9999px;
+  border: 2px solid var(--color-apple-cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-apple-red);
 }
 
 @keyframes settle-plate {
@@ -55,8 +90,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+.animate-settle-plate {
+  animation: settle-plate 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

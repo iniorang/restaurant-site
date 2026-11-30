@@ -1,51 +1,73 @@
 import useParallax from "../hook/useParallax";
 
 export function HeaderWithoutBG({
-    subtitle,
-    title,
-    titleId,
-    subtitleColor = "text-apple-red",
-    titleColor = "text-leaf",
-    align = "text-left",
-    className = ""
+  lead,
+  title,
+  titleId,
+  titleColor = "text-apple-heading",
+  align = "text-left",
+  className = "",
 }) {
-    return (
-        <div className={`flex flex-col ${className}`}>
-            {subtitle && (
-                <p className={`font-semibold uppercase tracking-widest ${subtitleColor}`}>
-                    {subtitle}
-                </p>
-            )}
-            <h2 id={titleId} className={`text-5xl font-extrabold mb-6 leading-tight ${align} ${titleColor}`}>
-                {title}
-            </h2>
-        </div>
-    );
+  return (
+    <div className={`flex flex-col ${className}`}>
+      <h2
+        id={titleId}
+        className={`font-display text-4xl font-bold tracking-tight leading-[1.1] md:text-5xl ${align} ${titleColor}`}
+      >
+        {title}
+      </h2>
+      <div className="mt-4 flex h-0.5 w-24 overflow-hidden rounded-full" aria-hidden="true">
+        <span className="w-1/2 bg-apple-red" />
+        <span className="w-1/2 bg-leaf" />
+      </div>
+      {lead && (
+        <p className={`mt-4 max-w-2xl text-base leading-relaxed text-apple-body md:text-lg ${align}`}>
+          {lead}
+        </p>
+      )}
+    </div>
+  );
 }
 
-export function HeaderWithBG({ subtitle, title, backgroundImageUrl, titleId }) {
-    const bgRef = useParallax(0.35);
+export function HeaderWithBG({
+  lead,
+  title,
+  backgroundImageUrl,
+  titleId,
+}) {
+  const bgRef = useParallax(0.3);
 
-    return (
-        <section
-            className="relative flex min-h-[70vh] items-end overflow-hidden"
-            aria-labelledby={titleId}
+  return (
+    <section
+      className="relative flex min-h-[64vh] items-end overflow-hidden bg-seed-bg"
+      aria-labelledby={titleId}
+    >
+      <img
+        ref={bgRef}
+        src={backgroundImageUrl}
+        alt=""
+        className="pointer-events-none absolute inset-0 h-[125%] w-full object-cover will-change-transform"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-seed-bg/92 via-seed-bg/50 to-seed-bg/25" />
+
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-14 pt-36 md:px-10 md:pb-16">
+        <h1
+          id={titleId}
+          className="font-display max-w-3xl text-4xl font-bold tracking-tight leading-[1.06] text-white sm:text-5xl md:text-6xl"
         >
-            <img
-                ref={bgRef}
-                src={backgroundImageUrl}
-                alt=""
-                className="absolute inset-0 h-[125%] w-full object-cover will-change-transform pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-seed-bg/60" />
-            <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-40 md:px-12">
-                <p className="mb-4 font-semibold uppercase tracking-[0.3em] text-white">
-                    {subtitle}
-                </p>
-                <h1 id={titleId} className="text-5xl font-extrabold leading-tight text-left text-white md:text-7xl">
-                    {title}
-                </h1>
-            </div>
-        </section>
-    );
+          {title}
+        </h1>
+        {lead && (
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-seed-body md:text-lg">
+            {lead}
+          </p>
+        )}
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex h-1" aria-hidden="true">
+        <span className="w-1/2 bg-apple-red" />
+        <span className="w-1/2 bg-leaf" />
+      </div>
+    </section>
+  );
 }
