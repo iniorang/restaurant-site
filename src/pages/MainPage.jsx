@@ -60,7 +60,7 @@ export default function MainPage() {
 
     return (
         <main>
-            <section className="w-full h-screen landscape:max-xl:h-[180svh] relative overflow-hidden pt-24" id="hero-section">
+            <section className="w-full h-screen landscape:max-xl:h-[180svh]  relative overflow-hidden pt-24" id="hero-section">
                 <img
                     ref={heroBgRef}
                     src="/assets/img/Utama/NasiCampurBali2.webp"
@@ -84,36 +84,63 @@ export default function MainPage() {
                     </div>
                 </div>
             </section>
-            <section className="flex items-center justify-center px-4 py-24 md:px-0 md:py-32" id="short-intro">
-                <div className="container mx-auto flex w-full flex-col items-center justify-center gap-10 ">
-                    <div className="flex h-[32vh] min-h-64 w-full items-stretch gap-2 md:h-105 md:gap-4">
-                        <img
-                            src="/assets/img/Utama/NasiBetutu.webp"
-                            alt="Freshly cooked meal"
-                            className="h-full w-[20%] sm:w-[30%] rounded-lg object-cover"
-                        />
-                        <img
-                            src="/assets/img/aboutus/OurPartnerOrganicFarmerFromSidoarjo.webp"
-                            alt="Our local farmer"
-                            className="h-full w-[60%] sm:w-[40%] rounded-lg object-cover"
-                        />
-                        <img
-                            src="/assets/img/Minuman/EsCendol.webp"
-                            alt="Refreshing Es Cendol"
-                            className="h-full w-[20%] sm:w-[30%] rounded-lg object-cover"
-                        />
-                    </div>
-                    <div className="flex lg:flex-row justify-center items-center md:gap-x-5 flex-col">
-                        <h2 className="text-5xl text-leaf font-extrabold mb-6 leading-tight lg:basis-xs"> Welcome to Your life-changing journey</h2>
-                        <div className="flex flex-col lg:basis-2xl">
-                            <p className="mb-2 text-lg md:text-justify text-left">
-                                Experience the authentic taste of Indonesia's cultural heritage with Warung Hati's cuisine. Our menu is crafted with indigenous herbs, spices, and natural ingredients that have been passed down from our ancestors. We believe that this wisdom is the key to achieving the balance between humans and nature, and is also the secret to prime health and longevity.
+            <section className="px-5 py-20 sm:px-8 md:py-28" id="short-intro">
+                <div className="container mx-auto max-w-6xl border-y-2 border-apple-heading py-10 md:py-14">
+                    <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-0">
+                        <div className="lg:col-span-5 lg:sticky lg:top-28 lg:pr-10">
+                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight text-apple-heading border-b border-apple-heading/25 pb-5">
+                                Welcome to Your life-changing journey
+                            </h2>
+                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg md:text-justify first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
+                                Experience the authentic taste of Indonesia&apos;s cultural heritage with Warung Hati&apos;s cuisine. Our menu is crafted with indigenous herbs, spices, and natural ingredients that have been passed down from our ancestors. We believe that this wisdom is the key to achieving the balance between humans and nature, and is also the secret to prime health and longevity.
                             </p>
-                            <TextButton
-                                name="More about us"
-                                onClick={() => navigate("/aboutus")}
-                                className="text-start"
-                            />
+                            <div className="mt-6 border-t border-apple-heading/15 pt-4">
+                                <TextButton
+                                    name="More about us"
+                                    onClick={() => navigate("/aboutus")}
+                                />
+                            </div>
+                        </div>
+
+                        <div className="space-y-8 lg:col-span-7 lg:border-l lg:border-apple-heading/20 lg:pl-10">
+                            <figure>
+                                <div className="overflow-hidden border border-apple-heading/20">
+                                    <img
+                                        src="/assets/img/aboutus/OurPartnerOrganicFarmerFromSidoarjo.webp"
+                                        alt="Our local farmer"
+                                        className="aspect-16/10 w-full object-cover"
+                                    />
+                                </div>
+                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
+                                    Our local farmer — Sidoarjo
+                                </figcaption>
+                            </figure>
+
+                            <figure>
+                                <div className="overflow-hidden border border-apple-heading/20">
+                                    <img
+                                        src="/assets/img/Utama/NasiBetutu.webp"
+                                        alt="Freshly cooked meal"
+                                        className="aspect-16/10 w-full object-cover"
+                                    />
+                                </div>
+                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
+                                    Freshly cooked meal — Nasi Betutu
+                                </figcaption>
+                            </figure>
+
+                            <figure>
+                                <div className="overflow-hidden border border-apple-heading/20">
+                                    <img
+                                        src="/assets/img/Minuman/EsCendol.webp"
+                                        alt="Refreshing Es Cendol"
+                                        className="aspect-16/10 w-full object-cover"
+                                    />
+                                </div>
+                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
+                                    Refreshing Es Cendol
+                                </figcaption>
+                            </figure>
                         </div>
                     </div>
                 </div>
