@@ -61,18 +61,19 @@ export default function MainPage() {
     return (
         <main>
             <section className="w-full h-screen landscape:max-xl:h-[180svh] relative overflow-hidden pt-24" id="hero-section">
-                <img 
+                <img
                     ref={heroBgRef}
-                    src="/assets/img/Utama/NasiCampurBali2.webp" 
-                    alt="Nasi Campur Bali" 
-                    className="absolute inset-0 h-[125%] w-full object-cover brightness-50 will-change-transform pointer-events-none" 
+                    src="/assets/img/Utama/NasiCampurBali2.webp"
+                    alt="Nasi Campur Bali"
+                    className="absolute inset-0 h-[125%] w-full object-cover brightness-50 will-change-transform pointer-events-none"
                 />
-                <div className="relative z-5 flex h-full w-full flex-row px-5 items-center justify-start">
-                    <div className="flex flex-col justify-center gap-y-3 landscape:max-xl:gap-y-4 landscape:max-xl:w-1/2 landscape:max-xl:p-10 bg-white p-10 sm:w-1/2 lg:w-1/3 h-fit self-center">
+                <div className="relative z-5 flex container h-full w-full flex-row px-5 items-center justify-start">
+                    <div className="flex flex-col justify-center gap-y-3 landscape:max-xl:gap-y-4 landscape:max-xl:w-1/2 landscape:max-xl:p-10 bg-apple-cream/95 border border-apple-heading/15 p-10 sm:w-1/2 lg:w-1/3 h-fit self-center">
                         <img src="/assets/img/logo2.png" className="h-auto w-40 landscape:max-xl:w-40 lg:w-52" alt="Warung Hati Logo" />
-                        <h1 className="lg:text-lg font-semibold">
-                            The Authentic Indonesia's Heritage Cuisine with Organic and Natural Ingredients
+                        <h1 className="text-xl lg:text-2xl font-bold tracking-tight leading-snug ">
+                            Authentic Indonesia's Heritage Cuisine with Organic and Natural Ingredients
                         </h1>
+                        <p className="font-light">Indigenous herbs, ancestral spices, and honest ingredients sourced directly from local farmers.</p>
                         <div className="flex items-center gap-5 landscape:max-xl:gap-5 landscape:max-xl:mt-3" id="cta">
                             <Button name="Explore Menu" onClick={() => navigate('/menu')} />
                             <TextButton

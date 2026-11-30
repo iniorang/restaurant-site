@@ -4,9 +4,16 @@
     --swiper-pagination-bullet-inactive-color: var(--color-apple-red);
 }
 
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+}
+
 body {
-    font-family: 'Poppins', sans-serif;
-    color: var(--color-apple-body);
+    font-family: "Newsreader", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
     margin: 0;
     padding: 0;
 }
