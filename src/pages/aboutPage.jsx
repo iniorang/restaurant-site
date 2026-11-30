@@ -11,7 +11,7 @@ const commitments = [
     },
     {
         title: "From Community To Community",
-        image: "/assets/img/aboutus/CollaborationwithSurabayaSehatCommunityandItsArtisans,Farmers,andProducers 2.webp",
+        image: "/assets/img/aboutus/CollaborationwithSurabayaSehatCommunityandItsArtisans,Farmers,andProducers2.webp",
         alt: "Collaboration with the Surabaya Sehat community",
         description:
             "Collaboration is the secret ingredient in our recipe for success. We empower underprivileged women by creating opportunities, building skills, and supporting brighter futures for their families.",
