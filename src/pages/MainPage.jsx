@@ -4,7 +4,6 @@ import { Button, TextButton } from "../components/button";
 import { HeaderWithoutBG } from "../components/header";
 import useLoadJson from "../hook/useLoadJson";
 import useParallax from "../hook/useParallax";
-import Carrousel from "../components/carrousel";
 
 const contactItems = [
     {
@@ -16,7 +15,7 @@ const contactItems = [
     {
         type: "manual",
         label: "Email",
-        value: ["info","warunghati.com"].join("\u0040"),
+        value: ["info", "warunghati.com"].join("\u0040"),
         icon: "fi fi-rr-envelope",
     },
     {
@@ -145,28 +144,58 @@ export default function MainPage() {
                     </div>
                 </div>
             </section>
-            <section className="w-full bg-seed-body" id="our-recommendations">
-                <div className="mx-auto px-4 py-10 md:px-10">
-                    <div className="mx-auto flex items-center container justify-between border-b-2 border-white ">
-                        <h2 className="md:text-3xl text-xl font-bold text-seed-badge">Recommendations</h2>
+            <section className=" border-apple-heading bg-seed-body/50 px-5 py-16 sm:px-8 md:py-24" id="our-recommendations">
+                <div className="container mx-auto max-w-6xl">
+                    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-apple-heading/25 pb-5">
+                        <h2 className="text-3xl font-extrabold tracking-tight text-apple-heading sm:text-4xl">
+                            Dishes for You
+                        </h2>
                         <TextButton
-                            name="All Dishes"
+                            name="Menu"
                             onClick={() => navigate("/menu")}
                         />
                     </div>
-                    <div className="mt-2 h-[75vh] w-full mx-auto overflow-hidden self-center container rounded-lg">
-                        <Carrousel items={recommendations.slice(0, 5)} loading={loading} />
-                    </div>
+
+                    {loading ? (
+                        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                                <div key={i} className="h-72 animate-pulse bg-apple-cream/70" />
+                            ))}
+                        </div>
+                    ) : recommendations.length === 0 ? (
+                        <p className="py-10 text-apple-body">No featured dishes available.</p>
+                    ) : (
+                        <div className="-mx-4 mt-8 flex snap-x snap-mandatory divide-x divide-apple-heading/20 overflow-x-auto pb-4 lg:-mx-5 lg:grid lg:grid-cols-5 lg:overflow-visible lg:pb-0">
+                            {recommendations.slice(0, 5).map((item) => (
+                                <article
+                                    key={item.id}
+                                    className="w-[78vw] shrink-0 snap-start px-4 sm:w-[46vw] lg:w-auto lg:px-5"
+                                >
+                                    <div className="overflow-hidden border border-apple-heading/20">
+                                        <img
+                                            src={item.imageUrl}
+                                            alt={item.alt ?? item.title}
+                                            className="aspect-4/3 w-full object-cover"
+                                        />
+                                    </div>
+                                    <h3 className="mt-4 text-xl font-extrabold leading-snug text-apple-heading">
+                                        {item.title}
+                                    </h3>
+                                    <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-apple-body">
+                                        {item.description}
+                                    </p>
+                                </article>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </section>
             <section className="flex items-center justify-center px-4 py-20 md:py-28" id="contact-us">
                 <div className="container mx-auto flex flex-col items-center text-center max-w-2xl">
-                    <HeaderWithoutBG
-                        title="Get in touch"
-                        align="text-center"
-                        className="items-center"
-                    />
-                    <p className="text-lg md:text-center text-start mb-10 max-w-xl">
+                    <h2 className="text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight text-apple-heading border-apple-heading/25 pb-5">
+                        Get in Touch
+                    </h2>
+                    <p className="text-lg md:text-center text-start mb-10 max-w-xl text-apple-body">
                         Curious about our food, event collaborations, or have a special request?
                         Drop us a line and stay connected with us!
                     </p>
