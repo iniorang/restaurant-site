@@ -70,13 +70,11 @@ export default function AboutPage() {
                     </div>
                     <div className="flex w-full flex-col justify-center md:basis-2/6">
                         <div className="space-y-2 text-lg leading-relaxed text-justify">
-                            <p>
+                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg md:text-justify first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
                                 In Bahasa, “Hati” means heart. It means we pour our hearts into every dish we create, and everything we do. At Warung Hati, we're more than a catering service; we're a journey driven by passion and purpose. Our story began in January 2017, when Farid, a passionate health activist in Surabaya, embarked on a mission to bring health and wellness to the heart of our community.
-                            </p>
-                            <p>
+                                <br />
                                 Warung Hati emerged as a response to the growing health challenges faced by Indonesia, particularly the rise of non-communicable diseases. Farid believes that food possesses a profound ability to not only transform individual health and well-being but also to improve environmental sustainability and the welfare of our local farmers and community.
-                            </p>
-                            <p>
+                                <br />
                                 Before the birth of Warung Hati, Farid was a co-founder of the Surabaya Sehat, an organization that aims to promote healthy lifestyles in the city. There, he shared his love for wholesome, healthy foods at the monthly Pasar Sehat, a vibrant monthly farmers market dedicated to promoting healthy and eco-friendly products.
                             </p>
                         </div>
@@ -84,7 +82,7 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            <section className="bg-seed-body px-6 py-24 md:px-12" aria-labelledby="commitment-heading">
+            <section className="bg-seed-body/50 px-6 py-24 md:px-12" aria-labelledby="commitment-heading">
                 <div className="mx-auto max-w-7xl">
                     <h2 className="text-seed text-5xl font-extrabold mb-6 leading-tight">Warung Hati’s Impact Commitment</h2>
                     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
