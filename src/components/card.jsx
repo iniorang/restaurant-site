@@ -1,10 +1,13 @@
 import { useState } from "react";
 
+
+
 export default function Card({
     title,
     description,
     imageUrl,
     alt = title,
+    bodyColor = "bg-apple-card",
     className = "",
     loadMode = "lazy",
     imageClassName = "aspect-square",
@@ -12,7 +15,7 @@ export default function Card({
 }) {
     const [isLoaded, setIsLoaded] = useState(false)
     return (
-        <article className={`flex h-full flex-col bg-apple-card p-4 shadow-xl transition-transform duration-300 hover:scale-[1.01] ${className}`}>
+        <article className={`flex h-full flex-col ${bodyColor} p-4 shadow-lg transition-transform duration-300 hover:scale-[1.01] ${className}`}>
             <div className={`relative min-h-48 w-full overflow-hidden bg-neutral-300  ${imageClassName}`}>
                 {!isLoaded && (
                     <div className="absolute inset-0 animate-pulse bg-neutral-300 " />
@@ -35,9 +38,9 @@ export default function Card({
     )
 }
 
-export function CardSkeleton({ className = "", imageClassName = "aspect-square" }) {
+export function CardSkeleton({ className = "", imageClassName = "aspect-square", bodyColor = "bg-apple-card" }) {
     return (
-        <article className={`flex h-full flex-col bg-apple-card p-4 shadow-xl animate-pulse ${className}`}>
+        <article className={`flex h-full flex-col ${bodyColor} p-4 shadow animate-pulse ${className}`}>
             <div className={`min-h-48 w-full bg-neutral-300  ${imageClassName}`} />
             <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
                 <div className="mb-2 h-8 w-3/4 rounded bg-neutral-300 " />

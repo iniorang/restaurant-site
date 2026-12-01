@@ -153,7 +153,7 @@ export default function MenuPage() {
                 ) : loading ? (
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-4">
                         {Array.from({ length: itemsPerPage }).map((_, i) => (
-                            <CardSkeleton key={i} />
+                            <CardSkeleton key={i} bodyColor="bg-apple-cream" />
                         ))}
                     </div>
                 ) : (
@@ -195,6 +195,7 @@ export default function MenuPage() {
                                         description={item.description}
                                         imageUrl={item.imageUrl}
                                         alt={item.alt}
+                                        bodyColor="bg-apple-cream"
                                         loadMode="eager"
                                         descriptionClassName="line-clamp-5"
                                     />

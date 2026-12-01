@@ -93,6 +93,7 @@ export default function AboutPage() {
                                 description={commitment.description}
                                 imageUrl={commitment.image}
                                 alt={commitment.alt}
+                                bodyColor="bg-apple-cream"
                                 descriptionClassName=""
                             />
                         ))}
