@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, TextButton } from "../components/button";
 import Figure from "../components/figure";
@@ -8,13 +7,6 @@ import useParallax from "../hook/useParallax";
 export default function MainPage() {
     const navigate = useNavigate()
     const heroBgRef = useParallax(0.35)
-    const [copiedLabel, setCopiedLabel] = useState(null)
-
-    const handleCopy = (label, text) => {
-        navigator.clipboard.writeText(text)
-        setCopiedLabel(label)
-        setTimeout(() => setCopiedLabel(null), 2000)
-    }
 
     const { data, loading } = useLoadJson("/menu.json")
     const { data: contactItems } = useLoadJson("/social.json")
@@ -154,48 +146,21 @@ export default function MainPage() {
                     <div className="w-full divide-y divide-stone-200/80 border-y border-stone-200/80">
                         {contactItems.map((item) => {
                             const isManual = item.type === "manual";
-                            const isCopied = copiedLabel === item.label;
 
                             const content = (
-                                <>
-                                    <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-apple-card text-apple-body/80 group-hover:bg-apple-red group-hover:text-white transition-colors duration-200">
-                                            <i className={`${item.icon} text-lg flex items-center justify-center`}></i>
+                                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-apple-card text-apple-body/80 group-hover:bg-apple-red group-hover:text-white transition-colors duration-200">
+                                        <i className={`${item.icon} text-lg flex items-center justify-center`}></i>
+                                    </span>
+                                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4 min-w-0 text-left">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500 sm:w-24 shrink-0 group-hover:text-apple-red transition-colors duration-200">
+                                            {item.label}
                                         </span>
-                                        <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4 min-w-0 text-left">
-                                            <span className="text-xs font-semibold uppercase tracking-wider text-neutral-500 sm:w-24 shrink-0 group-hover:text-apple-red transition-colors duration-200">
-                                                {item.label}
-                                            </span>
-                                            <span className="text-base sm:text-lg font-bold text-apple-heading select-all group-hover:text-apple-red transition-colors duration-200">
-                                                {item.value}
-                                            </span>
-                                        </div>
+                                        <span className="text-base sm:text-lg font-bold text-apple-heading select-all group-hover:text-apple-red transition-colors duration-200">
+                                            {item.value}
+                                        </span>
                                     </div>
-                                    <div className="shrink-0 pl-3">
-                                        {isManual ? (
-                                            <button
-                                                type="button"
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    handleCopy(item.label, item.value);
-                                                }}
-                                                aria-label={`Salin ${item.label}`}
-                                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${isCopied
-                                                    ? "bg-leaf/15 text-leaf border border-leaf/30"
-                                                    : "bg-apple-card text-apple-body hover:bg-apple-red hover:text-white"
-                                                    }`}
-                                            >
-                                                <i className={`text-xs ${isCopied ? "fi fi-rr-check" : "fi fi-rr-copy"}`}></i>
-                                                <span>{isCopied ? "Copied!" : "Copy"}</span>
-                                            </button>
-                                        ) : (
-                                            <span className="flex items-center gap-1 text-xs font-medium text-neutral-400 group-hover:text-apple-red transition-colors">
-                                                <span className="hidden sm:inline">Visit</span>
-                                                <i className="fi fi-rr-arrow-up-right text-base group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"></i>
-                                            </span>
-                                        )}
-                                    </div>
-                                </>
+                                </div>
                             );
 
                             return isManual ? (

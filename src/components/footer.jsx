@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import dayjs from "dayjs";
 import useLoadJson from "../hook/useLoadJson";
@@ -12,14 +11,7 @@ const navLinks = [
 
 export default function Footer() {
     const currentYear = dayjs().year();
-    const [copiedLabel, setCopiedLabel] = useState(null);
     const { data: contactLinks } = useLoadJson("/social.json");
-
-    const handleCopy = (label, text) => {
-        navigator.clipboard.writeText(text);
-        setCopiedLabel(label);
-        setTimeout(() => setCopiedLabel(null), 2000);
-    };
 
     return (
         <footer className="w-full bg-seed-bg text-seed-heading border-t border-seed-heading/10">
@@ -77,7 +69,6 @@ export default function Footer() {
                         <ul className="mt-3 flex flex-col gap-3">
                             {contactLinks.map((item) => {
                                 const isManual = item.type === "manual";
-                                const isCopied = copiedLabel === item.label;
 
                                 const inner = (
                                     <div className="flex items-center gap-3 min-w-0">
@@ -86,7 +77,7 @@ export default function Footer() {
                                         </span>
                                         <span className="flex flex-col text-left min-w-0">
                                             <span className="text-[11px] font-semibold uppercase tracking-wider text-seed-body/60">
-                                                {isCopied ? "Copied!" : item.label}
+                                                {item.label}
                                             </span>
                                             <span className="font-medium text-seed-heading/90 select-all truncate group-hover:text-white">
                                                 {item.value}
@@ -98,14 +89,9 @@ export default function Footer() {
                                 return (
                                     <li key={item.label}>
                                         {isManual ? (
-                                            <button
-                                                type="button"
-                                                onClick={() => handleCopy(item.label, item.value)}
-                                                aria-label={`Salin ${item.label}`}
-                                                className="group flex w-full items-center text-sm text-seed-body transition-colors duration-200 hover:text-seed-heading cursor-pointer"
-                                            >
+                                            <div className="flex w-full items-center text-sm text-seed-body">
                                                 {inner}
-                                            </button>
+                                            </div>
                                         ) : (
                                             <a
                                                 href={item.href}
