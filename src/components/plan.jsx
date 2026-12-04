@@ -5,10 +5,10 @@ export default function PlanTable({ img, title, description, goal, menu, include
                 <img
                     src={img}
                     alt={title}
-                    className="w-full h-full rounded-full aspect-square object-cover object-center border-leaf border-4 shadow-lg"
+                    className="w-full h-full rounded-full aspect-square object-cover object-center shadow"
                 />
             </div>
-            <div className="flex h-full flex-col gap-y-5 pt-10 bg-apple-card p-4 shadow-xl ">
+            <div className="flex h-full flex-col gap-y-5 pt-10 p-4 shadow ">
                 <h3 className="text-4xl text-center text-apple-heading font-semibold">{title}</h3>
                 <p>{description}</p>
                 <div>
