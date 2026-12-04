@@ -171,7 +171,7 @@ export default function MenuPage() {
                                         changeCategory(event.target.value)
                                     }
                                     aria-label="Filter menu by category"
-                                    className="w-full rounded-lg border-2 border-accent bg-apple-card px-4 py-3 font-bold text-apple-red outline-none transition-colors focus:border-accent-dark"
+                                    className="w-full rounded border border-apple-heading/20 px-4 py-3 outline-none transition-colors focus:border-accent-dark"
                                 >
                                     {categories.map((category) => (
                                         <option key={category} value={category}>

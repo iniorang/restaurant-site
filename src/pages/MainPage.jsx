@@ -90,7 +90,7 @@ export default function MainPage() {
                             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-[1.1] tracking-tight text-apple-heading border-b border-apple-heading/25 pb-5">
                                 Welcome to Your life-changing journey
                             </h2>
-                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg md:text-justify first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
+                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg md:text-justify first-letter:float-left first-letter:mr-1 first-letter:mt-1 first-letter:text-6xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
                                 Experience the authentic taste of Indonesia&apos;s cultural heritage with Warung Hati&apos;s cuisine. Our menu is crafted with indigenous herbs, spices, and natural ingredients that have been passed down from our ancestors. We believe that this wisdom is the key to achieving the balance between humans and nature, and is also the secret to prime health and longevity.
                             </p>
                             <div className="mt-6 border-t border-apple-heading/15 pt-4">

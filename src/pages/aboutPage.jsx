@@ -1,5 +1,6 @@
 import { HeaderWithoutBG, HeaderWithBG } from "../components/header";
 import Card from "../components/card";
+import Figure from "../components/figure";
 
 const commitments = [
     {
@@ -61,16 +62,17 @@ export default function AboutPage() {
                 id="story-section"
             >
                 <div className="container mx-auto flex w-full items-center justify-center lg:landscape:flex-row flex-col landscape:flex-col">
-                    <div className="w-full overflow-hidden rounded-lg p-5 md:basis-3/5">
-                        <img
-                            src="/assets/img/aboutus/HealthyFoodEducationtoYoungsters3.webp"
-                            alt="Healthy food education session with youngsters"
-                            className="h-full min-h-96 w-full rounded-lg object-cover object-left"
+                    <div className="w-full p-0 md:p-10 md:basis-3/5">
+                        <Figure
+                            imageUrl="/assets/img/aboutus/HealthyFoodEducationtoYoungsters3.webp"
+                            altText="Healthy food education session with youngsters"
+                            captionText="Healthy food education session with youngsters"
+                            size=""
                         />
                     </div>
                     <div className="flex w-full flex-col justify-center md:basis-2/6">
-                        <div className="space-y-2 text-lg leading-relaxed text-justify">
-                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg md:text-justify first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
+                        <div className="text-lg leading-relaxed text-justify lg:col-span-7 lg:border-l lg:border-apple-heading/20 lg:pl-5">
+                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg first-letter:float-left first-letter:mr-1 first-letter:mt-1 first-letter:text-6xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
                                 In Bahasa, “Hati” means heart. It means we pour our hearts into every dish we create, and everything we do. At Warung Hati, we're more than a catering service; we're a journey driven by passion and purpose. Our story began in January 2017, when Farid, a passionate health activist in Surabaya, embarked on a mission to bring health and wellness to the heart of our community.
                                 <br />
                                 Warung Hati emerged as a response to the growing health challenges faced by Indonesia, particularly the rise of non-communicable diseases. Farid believes that food possesses a profound ability to not only transform individual health and well-being but also to improve environmental sustainability and the welfare of our local farmers and community.

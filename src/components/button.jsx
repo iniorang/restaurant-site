@@ -1,5 +1,5 @@
 const baseStyles =
-    "items-center border-b-2 rounded-lg px-5 py-3 gap-2 font-bold py-2 px-4 transition-colors cursor-pointer";
+    "items-center rounded px-4 py-2 gap-2 font-medium transition-colors cursor-pointer";
 
 const variantStyles = {
     solid: "bg-apple-red hover:bg-apple-red-hover text-white",
