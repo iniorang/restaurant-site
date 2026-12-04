@@ -1,38 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, TextButton } from "../components/button";
-import { HeaderWithoutBG } from "../components/header";
+import Figure from "../components/figure";
 import useLoadJson from "../hook/useLoadJson";
 import useParallax from "../hook/useParallax";
-
-const contactItems = [
-    {
-        type: "manual",
-        label: "WhatsApp",
-        value: "+62 813-3300-3734",
-        icon: "fi fi-brands-whatsapp",
-    },
-    {
-        type: "manual",
-        label: "Email",
-        value: ["info", "warunghati.com"].join("\u0040"),
-        icon: "fi fi-rr-envelope",
-    },
-    {
-        type: "link",
-        label: "Instagram",
-        value: "@warunghati",
-        href: "https://www.instagram.com/warunghati",
-        icon: "fi fi-brands-instagram",
-    },
-    {
-        type: "link",
-        label: "Facebook",
-        value: "Warung Hati",
-        href: "https://www.facebook.com/profile.php?id=100080306831431",
-        icon: "fi fi-brands-facebook",
-    },
-];
 
 export default function MainPage() {
     const navigate = useNavigate()
@@ -45,7 +16,8 @@ export default function MainPage() {
         setTimeout(() => setCopiedLabel(null), 2000)
     }
 
-    const { data, loading } = useLoadJson()
+    const { data, loading } = useLoadJson("/menu.json")
+    const { data: contactItems } = useLoadJson("/social.json")
 
     const recommendations = data
         .filter(item => item.featured === true)
@@ -95,51 +67,31 @@ export default function MainPage() {
                             </p>
                             <div className="mt-6 border-t border-apple-heading/15 pt-4">
                                 <TextButton
-                                    name="More about us"
+                                    name="Tell me more"
                                     onClick={() => navigate("/aboutus")}
                                 />
                             </div>
                         </div>
 
                         <div className="space-y-8 lg:col-span-7 lg:border-l lg:border-apple-heading/20 lg:pl-10">
-                            <figure>
-                                <div className="overflow-hidden border border-apple-heading/20">
-                                    <img
-                                        src="/assets/img/aboutus/OurPartnerOrganicFarmerFromSidoarjo.webp"
-                                        alt="Our local farmer"
-                                        className="aspect-16/10 w-full object-cover"
-                                    />
-                                </div>
-                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
-                                    Our local farmer — Sidoarjo
-                                </figcaption>
-                            </figure>
-
-                            <figure>
-                                <div className="overflow-hidden border border-apple-heading/20">
-                                    <img
-                                        src="/assets/img/Utama/NasiBetutu.webp"
-                                        alt="Freshly cooked meal"
-                                        className="aspect-16/10 w-full object-cover"
-                                    />
-                                </div>
-                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
-                                    Freshly cooked meal — Nasi Betutu
-                                </figcaption>
-                            </figure>
-
-                            <figure>
-                                <div className="overflow-hidden border border-apple-heading/20">
-                                    <img
-                                        src="/assets/img/Minuman/EsCendol.webp"
-                                        alt="Refreshing Es Cendol"
-                                        className="aspect-16/10 w-full object-cover"
-                                    />
-                                </div>
-                                <figcaption className="mt-2.5 border-b border-apple-heading/15 pb-2 text-xs font-medium uppercase tracking-widest text-apple-body/80">
-                                    Refreshing Es Cendol
-                                </figcaption>
-                            </figure>
+                            <Figure
+                                imageUrl="/assets/img/Perayaan/NasiKuning3.webp"
+                                altText="Balinese traditional celebration with Nasi Kuning"
+                                captionText="Lovely Festive Wellness"
+                                size="aspect-16/10"
+                            />
+                            <Figure
+                                imageUrl="/assets/img/Utama/NasiBetutu.webp"
+                                altText="Freshly cooked meal"
+                                captionText="Freshly cooked meal — Nasi Betutu"
+                                size="aspect-16/10"
+                            />
+                            <Figure
+                                imageUrl="/assets/img/Minuman/EsCendol.webp"
+                                altText="Refreshing Es Cendol"
+                                captionText="Refreshing Es Cendol"
+                                size="aspect-16/10"
+                            />
                         </div>
                     </div>
                 </div>

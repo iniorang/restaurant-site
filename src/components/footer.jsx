@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import dayjs from "dayjs";
+import useLoadJson from "../hook/useLoadJson";
 
 const navLinks = [
     { to: "/", label: "Home", end: true },
@@ -9,38 +10,10 @@ const navLinks = [
     { to: "/mealplans", label: "Meal Plans" },
 ];
 
-const contactLinks = [
-    {
-        type: "manual",
-        label: "WhatsApp",
-        value: "+62 813-3300-3734",
-        icon: "fi fi-brands-whatsapp",
-    },
-    {
-        type: "manual",
-        label: "Email",
-        value: ["info", "warunghati.com"].join("\u0040"),
-        icon: "fi fi-rr-envelope",
-    },
-    {
-        type: "link",
-        label: "Instagram",
-        value: "@warunghati",
-        href: "https://www.instagram.com/warunghati",
-        icon: "fi fi-brands-instagram",
-    },
-    {
-        type: "link",
-        label: "Facebook",
-        value: "Warung Hati",
-        href: "https://www.facebook.com/profile.php?id=100080306831431",
-        icon: "fi fi-brands-facebook",
-    },
-];
-
 export default function Footer() {
     const currentYear = dayjs().year();
     const [copiedLabel, setCopiedLabel] = useState(null);
+    const { data: contactLinks } = useLoadJson("/social.json");
 
     const handleCopy = (label, text) => {
         navigator.clipboard.writeText(text);

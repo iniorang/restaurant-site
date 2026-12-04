@@ -25,7 +25,7 @@ const categories = [
 ];
 
 export default function MenuPage() {
-    const { data, loading, error, reload } = UseLoadJson()
+    const { data, loading, error, reload } = UseLoadJson("/menu.json")
     const [selectedCategory, setSelectedCategory] = useState("all")
     const [currentPage, setCurrentPage] = useState(1)
     const [itemsPerPage, setItemsPerPage] = useState(8)

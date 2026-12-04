@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
-export default function useLoadJson() {
+export default function useLoadJson(dataUrl = "/menu.json") {
     const [data, setData] = useState([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -13,22 +13,22 @@ export default function useLoadJson() {
     useEffect(() => {
         const controller = new AbortController()
 
-        async function fetchMenu(){
+        async function fetchJson() {
             try {
                 setLoading(true)
                 setError(null)
-                const res = await fetch('/menu.json',{
+                const res = await fetch(dataUrl, {
                     signal: controller.signal
                 })
-                if(!res.ok){
+                if (!res.ok) {
                     throw new Error(`HTTP error! status: ${res.status}`)
                 }
                 const jsonData = await res.json()
                 setData(jsonData)
             } catch (error) {
-                if (error.name !== 'AbortError') {
+                if (error.name !== "AbortError") {
                     setError(error)
-                    console.error('Error loading food data:', error)
+                    console.error(`Error loading JSON from ${dataUrl}:`, error)
                 }
             } finally {
                 if (!controller.signal.aborted) {
@@ -37,10 +37,10 @@ export default function useLoadJson() {
             }
         }
 
-        fetchMenu()
+        fetchJson()
 
         return () => controller.abort()
-    }, [requestKey])
+    }, [dataUrl, requestKey])
 
     return { data, loading, error, reload }
 }

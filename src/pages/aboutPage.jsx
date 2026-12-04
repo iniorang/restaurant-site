@@ -62,7 +62,7 @@ export default function AboutPage() {
                 id="story-section"
             >
                 <div className="container mx-auto flex w-full items-center justify-center lg:landscape:flex-row flex-col landscape:flex-col">
-                    <div className="w-full p-0 md:p-10 md:basis-3/5">
+                    <div className="w-full p-0 md:p-5 md:basis-3/5">
                         <Figure
                             imageUrl="/assets/img/aboutus/HealthyFoodEducationtoYoungsters3.webp"
                             altText="Healthy food education session with youngsters"

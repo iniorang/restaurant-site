@@ -1,0 +1,28 @@
+[
+  {
+    "type": "manual",
+    "label": "WhatsApp",
+    "value": "+62 813-3300-3734",
+    "icon": "fi fi-brands-whatsapp"
+  },
+  {
+    "type": "manual",
+    "label": "Email",
+    "value": "info@warunghati.com",
+    "icon": "fi fi-rr-envelope"
+  },
+  {
+    "type": "link",
+    "label": "Instagram",
+    "value": "@warunghati",
+    "href": "https://www.instagram.com/warunghati",
+    "icon": "fi fi-brands-instagram"
+  },
+  {
+    "type": "link",
+    "label": "Facebook",
+    "value": "Warung Hati",
+    "href": "https://www.facebook.com/profile.php?id=100080306831431",
+    "icon": "fi fi-brands-facebook"
+  }
+]
