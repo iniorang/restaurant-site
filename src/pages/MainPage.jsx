@@ -69,13 +69,13 @@ export default function MainPage() {
                             <Figure
                                 imageUrl="/assets/img/Perayaan/NasiKuning3.webp"
                                 altText="Balinese traditional celebration with Nasi Kuning"
-                                captionText="Lovely Festive Wellness"
+                                captionText="Nasi Kuning for a festive table"
                                 size="aspect-16/10"
                             />
                             <Figure
                                 imageUrl="/assets/img/Utama/NasiBetutu.webp"
                                 altText="Freshly cooked meal"
-                                captionText="Freshly cooked meal — Nasi Betutu"
+                                captionText="Freshly cooked Nasi Betutu"
                                 size="aspect-16/10"
                             />
                             <Figure
