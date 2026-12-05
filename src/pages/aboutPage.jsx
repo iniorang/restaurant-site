@@ -72,7 +72,7 @@ export default function AboutPage() {
                     </div>
                     <div className="flex w-full flex-col justify-center md:basis-2/6">
                         <div className="text-lg leading-relaxed text-justify lg:col-span-7 lg:border-l lg:border-apple-heading/20 lg:pl-5">
-                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg first-letter:float-left first-letter:mr-1 first-letter:mt-1 first-letter:text-6xl first-letter:font-extrabold first-letter:leading-none first-letter:text-apple-red">
+                            <p className="mt-6 text-base leading-relaxed text-apple-body sm:text-lg first-letter:float-left first-letter:mr-1 first-letter:mt-1 first-letter:mb-0 first-letter:text-6xl first-letter:font-extrabold first-letter:leading-[0.75] first-letter:text-apple-red">
                                 In Bahasa, “Hati” means heart. It means we pour our hearts into every dish we create, and everything we do. At Warung Hati, we're more than a catering service; we're a journey driven by passion and purpose. Our story began in January 2017, when Farid, a passionate health activist in Surabaya, embarked on a mission to bring health and wellness to the heart of our community.
                                 <br />
                                 Warung Hati emerged as a response to the growing health challenges faced by Indonesia, particularly the rise of non-communicable diseases. Farid believes that food possesses a profound ability to not only transform individual health and well-being but also to improve environmental sustainability and the welfare of our local farmers and community.
